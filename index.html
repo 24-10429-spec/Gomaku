@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오목 듀얼 : 네온 쇼다운</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Orbitron:wght@500;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <div id="app-container">
+        <!-- 1. 인트로 화면 -->
+        <section id="intro-screen" class="screen active">
+            <div class="intro-content">
+                <div class="logo-area">
+                    <h1 class="logo-title">오목<span>DUEL</span></h1>
+                    <p class="logo-subtitle">NEON SHOWDOWN</p>
+                </div>
+
+                <!-- 모드 선택 -->
+                <div class="mode-selector">
+                    <button type="button" class="mode-btn active" id="mode-pvp" data-mode="pvp">
+                        <i class="fa-solid fa-users"></i>
+                        <div class="mode-label">
+                            <strong>1:1 대전</strong>
+                            <small>친구와 함께 플레이</small>
+                        </div>
+                    </button>
+                    <button type="button" class="mode-btn" id="mode-ai" data-mode="ai">
+                        <i class="fa-solid fa-robot"></i>
+                        <div class="mode-label">
+                            <strong>AI 대전</strong>
+                            <small>컴퓨터와 두뇌 대결</small>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="setup-container">
+                    <!-- 플레이어 1 -->
+                    <div class="setup-section p1-setup">
+                        <h3><span class="stone cyan-stone mini-stone"></span> 플레이어 1 (선공)</h3>
+                        <input type="text" id="p1-name-input" class="name-input" value="플레이어 1" maxlength="8">
+                    </div>
+                    <!-- 플레이어 2 (PvP 모드에서만 표시) -->
+                    <div class="setup-section p2-setup" id="p2-setup-section">
+                        <h3><span class="stone magenta-stone mini-stone"></span> 플레이어 2 (후공)</h3>
+                        <input type="text" id="p2-name-input" class="name-input" value="플레이어 2" maxlength="8">
+                    </div>
+                    <!-- AI 난이도 (AI 모드에서만 표시) -->
+                    <div class="setup-section ai-setup hidden" id="ai-setup-section">
+                        <h3><i class="fa-solid fa-microchip" style="color:var(--color-magenta)"></i> AI 난이도</h3>
+                        <div class="difficulty-selector">
+                            <button type="button" class="diff-btn" data-diff="easy">쉬움</button>
+                            <button type="button" class="diff-btn active" data-diff="medium">보통</button>
+                            <button type="button" class="diff-btn" data-diff="hard">어려움</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-start" class="btn-primary pulse">
+                    <i class="fa-solid fa-play"></i> 대결 시작
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. 게임 화면 -->
+        <section id="game-screen" class="screen">
+            <header class="game-header">
+                <div class="header-left">
+                    <button id="btn-home" class="btn-icon" title="메인으로"><i class="fa-solid fa-house"></i></button>
+                </div>
+                <div class="game-status-panel">
+                    <div class="status-turn-badge" id="turn-badge">
+                        <span class="turn-dot"></span>
+                        <span id="turn-text">플레이어 1의 턴</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="timer-box" id="timer-box">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                        <span id="game-timer">30</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="player-vs-panel">
+                <div class="player-card active" id="card-player1">
+                    <div class="avatar-glow player-glow"></div>
+                    <div class="player-avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="player-info">
+                        <div class="player-name" id="p1-game-name">플레이어 1</div>
+                        <div class="player-stone-indicator"><span class="stone small-stone cyan-stone"></span></div>
+                    </div>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="player-card" id="card-player2">
+                    <div class="avatar-glow computer-glow"></div>
+                    <div class="player-avatar" id="p2-game-icon"><i class="fa-solid fa-user"></i></div>
+                    <div class="player-info">
+                        <div class="player-name" id="p2-game-name">플레이어 2</div>
+                        <div class="player-stone-indicator"><span class="stone small-stone magenta-stone"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="board-wrapper">
+                <div class="board-outer">
+                    <div id="gomoku-board" class="board-grid"></div>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <button id="btn-undo" class="btn-secondary" disabled><i class="fa-solid fa-arrow-rotate-left"></i> 무르기</button>
+                <button id="btn-restart" class="btn-secondary"><i class="fa-solid fa-arrows-rotate"></i> 다시 시작</button>
+            </div>
+        </section>
+
+        <!-- 3. 결과 화면 -->
+        <section id="result-screen" class="screen">
+            <div class="result-card">
+                <div class="result-glow"></div>
+                <div class="result-header">
+                    <span class="result-subtitle">MATCH FINISHED</span>
+                    <h2 id="result-title" class="result-title">승리!</h2>
+                    <p id="result-reason" class="result-reason"></p>
+                </div>
+                <div class="result-stats">
+                    <div class="stat-item"><span class="stat-label">총 누적 수</span><span class="stat-val" id="stat-moves">0수</span></div>
+                    <div class="stat-item"><span class="stat-label">승리 돌</span><span class="stat-val" id="stat-winner-color">-</span></div>
+                </div>
+                <div class="result-actions">
+                    <button id="btn-replay" class="btn-primary"><i class="fa-solid fa-rotate-right"></i> 다시 플레이</button>
+                    <button id="btn-result-home" class="btn-secondary"><i class="fa-solid fa-house"></i> 메인 메뉴</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <canvas id="effects-canvas"></canvas>
+    <script src="game.js"></script>
+</body>
+</html>
